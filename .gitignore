@@ -1,14 +1,8 @@
-# Ignore LevelDB binaries
-packs/**/CURRENT
-packs/**/LOCK
-packs/**/LOG*
-packs/**/MANIFEST*
-packs/**/*.ldb
-packs/**/*.log
+# Compiled LevelDB compendiums (built from src/packs/)
+packs/
 
-# Keep the JSON sources
-!packs/**/_source/
-!packs/**/_source/*
+# Dependencies
+node_modules/
 
-# Better not forget this one
+# Secrets
 .env

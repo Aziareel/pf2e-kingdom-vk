@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT="pf2ekingdomvkdevcontainer"
+
+if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; then
+  COMPOSE=(docker compose -p "$PROJECT")
+elif command -v podman >/dev/null 2>&1 && podman compose version >/dev/null 2>&1; then
+  COMPOSE=(podman compose -p "$PROJECT")
+elif command -v podman-compose >/dev/null 2>&1; then
+  COMPOSE=(podman-compose -p "$PROJECT")
+else
+  echo "Error: no compose CLI found (docker compose, podman compose, or podman-compose)." >&2
+  exit 1
+fi
+
+cd "$ROOT_DIR/.devcontainer"
+
+ensure_app() {
+  "${COMPOSE[@]}" up -d app
+  if [ ! -d "$ROOT_DIR/node_modules" ]; then
+    "${COMPOSE[@]}" exec app npm install
+  fi
+}
+
+run_pack_cmd() {
+  local script="$1"
+  ensure_app
+  "${COMPOSE[@]}" stop foundry
+  trap '"${COMPOSE[@]}" up -d foundry' EXIT
+  "${COMPOSE[@]}" exec app npm run "$script"
+}
+
+case "${1:-}" in
+  up)
+    "${COMPOSE[@]}" up -d
+    if [ ! -d "$ROOT_DIR/node_modules" ]; then
+      "${COMPOSE[@]}" exec app npm install
+    fi
+    ;;
+  down)
+    "${COMPOSE[@]}" down
+    ;;
+  rebuild)
+    "${COMPOSE[@]}" pull
+    "${COMPOSE[@]}" up -d --force-recreate
+    "${COMPOSE[@]}" exec app npm install
+    ;;
+  pack)
+    run_pack_cmd pack
+    ;;
+  unpack)
+    run_pack_cmd unpack
+    ;;
+  logs)
+    "${COMPOSE[@]}" logs -f foundry
+    ;;
+  *)
+    echo "Usage: ./dev <up|down|rebuild|pack|unpack|logs>" >&2
+    exit 1
+    ;;
+esac

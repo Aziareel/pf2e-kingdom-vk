@@ -14,5 +14,5 @@
     }
   },
   "remoteUser": "root",
-  "postCreateCommand": "npm install -g @foundryvtt/foundryvtt-cli && git config --global --add safe.directory '*'"
+  "postCreateCommand": "npm install && git config --global --add safe.directory '*'"
 }
