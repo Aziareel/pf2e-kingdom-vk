@@ -1,0 +1,123 @@
+{
+  "name": "[Structure] Tavern, Popular (VK)",
+  "type": "campaignFeature",
+  "system": {
+    "campaign": "kingmaker",
+    "category": "kingdom-feat",
+    "description": {
+      "value": "<p><strong>Item Bonus</strong> +1 item bonus to Hire Adventurers, Reconnoiter Hex, and Rest and Relax (Trade)</p>",
+      "gm": ""
+    },
+    "publication": {
+      "title": "",
+      "authors": "",
+      "license": "OGL",
+      "remaster": false
+    },
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "flags.pf2e.vk.capitalCap",
+        "value": 1
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "flags.pf2e.vk.item.reconnoiterHex",
+        "value": 1
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "kingdom-check",
+        "slug": "capital-item-reconnoiter-hex",
+        "type": "item",
+        "label": "Capital Structures",
+        "value": "min(@actor.flags.pf2e.vk.item.reconnoiterHex, @actor.flags.pf2e.vk.capitalCap)",
+        "predicate": [
+          "action:reconnoiter-hex"
+        ],
+        "hideIfDisabled": true
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "flags.pf2e.vk.item.hireAdventurers",
+        "value": 1
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "kingdom-check",
+        "slug": "capital-item-hire-adventurers",
+        "type": "item",
+        "label": "Capital Structures",
+        "value": "min(@actor.flags.pf2e.vk.item.hireAdventurers, @actor.flags.pf2e.vk.capitalCap)",
+        "predicate": [
+          "action:hire-adventurers"
+        ],
+        "hideIfDisabled": true
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "flags.pf2e.vk.item.restAndRelaxTrade",
+        "value": 1
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "kingdom-check",
+        "slug": "capital-item-rest-and-relax-trade",
+        "type": "item",
+        "label": "Capital Structures",
+        "value": "min(@actor.flags.pf2e.vk.item.restAndRelaxTrade, @actor.flags.pf2e.vk.capitalCap)",
+        "predicate": [
+          "action:rest-and-relax",
+          "check:statistic:trade"
+        ],
+        "hideIfDisabled": true
+      }
+    ],
+    "slug": "capital-structure-tavern-popular",
+    "traits": {
+      "value": [
+        "kingdom"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.959,
+      "previous": null
+    },
+    "level": {
+      "value": 1
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "location": null
+  },
+  "effects": [],
+  "img": "systems/pf2e/icons/default-icons/feats.webp",
+  "folder": "cS8kR4mNpQ2vW7xZ",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_id": "tP7cV5kDfR9hN2qM",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "_key": "!items!tP7cV5kDfR9hN2qM"
+}

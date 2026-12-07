@@ -1,0 +1,72 @@
+{
+  "name": "[Structure] Capital Cap (VK)",
+  "type": "campaignFeature",
+  "system": {
+    "campaign": "kingmaker",
+    "category": "kingdom-feat",
+    "description": {
+      "value": "<p>Sets the capital settlement's maximum global item bonus from structures (Village/Town: +1, City: +2, Metropolis: +3). Update the <code>capitalCap</code> rule value as the capital grows.</p>",
+      "gm": ""
+    },
+    "publication": {
+      "title": "",
+      "authors": "",
+      "license": "OGL",
+      "remaster": false
+    },
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "flags.pf2e.vk.capitalCap",
+        "value": 1
+      }
+    ],
+    "slug": "capital-cap-vk",
+    "traits": {
+      "value": [
+        "kingdom"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.959,
+      "previous": {
+        "schema": 0.954,
+        "foundry": "14.361",
+        "system": "8.1.2"
+      }
+    },
+    "level": {
+      "value": 1
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "location": null
+  },
+  "effects": [],
+  "img": "systems/pf2e/icons/default-icons/feats.webp",
+  "folder": "cS8kR4mNpQ2vW7xZ",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.361",
+    "systemId": "pf2e",
+    "systemVersion": "8.1.2",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_id": "2v4M8QbgfyzpKAwC",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "_key": "!items!2v4M8QbgfyzpKAwC"
+}

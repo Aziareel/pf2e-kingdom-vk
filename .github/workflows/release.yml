@@ -21,7 +21,7 @@ jobs:
           node-version: 24
 
       - name: Install Dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Pack LevelDB
         run: npm run pack

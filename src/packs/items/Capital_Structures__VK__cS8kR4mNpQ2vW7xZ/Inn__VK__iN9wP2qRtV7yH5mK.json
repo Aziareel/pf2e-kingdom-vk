@@ -1,0 +1,105 @@
+{
+  "name": "[Structure] Inn (VK)",
+  "type": "campaignFeature",
+  "system": {
+    "campaign": "kingmaker",
+    "category": "kingdom-feat",
+    "description": {
+      "value": "<p><strong>Item Bonus</strong> +1 item bonus to Hire Adventurers and Clear Hex (Exploration)</p>",
+      "gm": ""
+    },
+    "publication": {
+      "title": "",
+      "authors": "",
+      "license": "OGL",
+      "remaster": false
+    },
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "flags.pf2e.vk.capitalCap",
+        "value": 1
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "flags.pf2e.vk.item.hireAdventurers",
+        "value": 1
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "kingdom-check",
+        "slug": "capital-item-hire-adventurers",
+        "type": "item",
+        "label": "Capital Structures",
+        "value": "min(@actor.flags.pf2e.vk.item.hireAdventurers, @actor.flags.pf2e.vk.capitalCap)",
+        "predicate": [
+          "action:hire-adventurers"
+        ],
+        "hideIfDisabled": true
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "flags.pf2e.vk.item.clearHexExploration",
+        "value": 1
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "kingdom-check",
+        "slug": "capital-item-clear-hex-exploration",
+        "type": "item",
+        "label": "Capital Structures",
+        "value": "min(@actor.flags.pf2e.vk.item.clearHexExploration, @actor.flags.pf2e.vk.capitalCap)",
+        "predicate": [
+          "action:clear-hex",
+          "check:statistic:exploration"
+        ],
+        "hideIfDisabled": true
+      }
+    ],
+    "slug": "capital-structure-inn",
+    "traits": {
+      "value": [
+        "kingdom"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.959,
+      "previous": null
+    },
+    "level": {
+      "value": 1
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "location": null
+  },
+  "effects": [],
+  "img": "systems/pf2e/icons/default-icons/feats.webp",
+  "folder": "cS8kR4mNpQ2vW7xZ",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_id": "iN9wP2qRtV7yH5mK",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "_key": "!items!iN9wP2qRtV7yH5mK"
+}

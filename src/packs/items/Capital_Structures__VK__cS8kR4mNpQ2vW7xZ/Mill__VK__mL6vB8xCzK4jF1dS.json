@@ -1,0 +1,86 @@
+{
+  "name": "[Structure] Mill (VK)",
+  "type": "campaignFeature",
+  "system": {
+    "campaign": "kingmaker",
+    "category": "kingdom-feat",
+    "description": {
+      "value": "<p><strong>Item Bonus</strong> +1 item bonus to Harvest Crops</p>",
+      "gm": ""
+    },
+    "publication": {
+      "title": "",
+      "authors": "",
+      "license": "OGL",
+      "remaster": false
+    },
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "flags.pf2e.vk.capitalCap",
+        "value": 1
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "flags.pf2e.vk.item.harvestCrops",
+        "value": 1
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "kingdom-check",
+        "slug": "capital-item-harvest-crops",
+        "type": "item",
+        "label": "Capital Structures",
+        "value": "min(@actor.flags.pf2e.vk.item.harvestCrops, @actor.flags.pf2e.vk.capitalCap)",
+        "predicate": [
+          "action:harvest-crops"
+        ],
+        "hideIfDisabled": true
+      }
+    ],
+    "slug": "capital-structure-mill",
+    "traits": {
+      "value": [
+        "kingdom"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.959,
+      "previous": null
+    },
+    "level": {
+      "value": 1
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "location": null
+  },
+  "effects": [],
+  "img": "systems/pf2e/icons/default-icons/feats.webp",
+  "folder": "cS8kR4mNpQ2vW7xZ",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_id": "mL6vB8xCzK4jF1dS",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "_key": "!items!mL6vB8xCzK4jF1dS"
+}

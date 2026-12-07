@@ -1,0 +1,20 @@
+{
+  "type": "Item",
+  "folder": null,
+  "name": "Capital Structures (VK)",
+  "color": "#548433",
+  "sorting": "a",
+  "_id": "cS8kR4mNpQ2vW7xZ",
+  "description": "",
+  "sort": 0,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!cS8kR4mNpQ2vW7xZ"
+}
