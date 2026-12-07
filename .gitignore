@@ -1,8 +1,8 @@
 # Compiled LevelDB compendiums (built from src/packs/)
-packs/
+/packs/
 
 # Dependencies
-node_modules/
+/node_modules/
 
 # Secrets
 .env
