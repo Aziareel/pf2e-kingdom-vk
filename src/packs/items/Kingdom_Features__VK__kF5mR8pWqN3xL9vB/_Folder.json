@@ -1,0 +1,20 @@
+{
+  "type": "Item",
+  "folder": null,
+  "name": "Kingdom Features (VK)",
+  "color": "#548433",
+  "sorting": "a",
+  "_id": "kF5mR8pWqN3xL9vB",
+  "description": "",
+  "sort": 0,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!kF5mR8pWqN3xL9vB"
+}

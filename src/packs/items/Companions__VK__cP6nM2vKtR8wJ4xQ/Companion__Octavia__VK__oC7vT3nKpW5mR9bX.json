@@ -1,0 +1,100 @@
+{
+  "folder": "cP6nM2vKtR8wJ4xQ",
+  "img": "icons/sundries/books/book-red-exclamation.webp",
+  "name": "[Companion] Octavia (VK)",
+  "system": {
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "campaign": "kingmaker",
+    "category": "kingdom-feat",
+    "description": {
+      "value": "<p>Octavia's presence in the Magister role allows the PCs to use Magic check to attempt any of the following kingdom activities: Celebrate Holiday, Craft Luxuries, Create a Masterpiece, or Rest and Relax.</p>",
+      "gm": ""
+    },
+    "level": {
+      "value": 1
+    },
+    "location": null,
+    "prerequisites": {
+      "value": []
+    },
+    "publication": {
+      "license": "OGL",
+      "remaster": false,
+      "title": "Pathfinder Kingmaker",
+      "authors": ""
+    },
+    "rules": [
+      {
+        "itemType": "campaignFeature",
+        "key": "ItemAlteration",
+        "mode": "add",
+        "predicate": [
+          {
+            "or": [
+              "item:slug:craft-luxuries",
+              "item:slug:create-a-masterpiece"
+            ]
+          }
+        ],
+        "property": "description",
+        "value": [
+          {
+            "text": "You can use @Check[magic|dc:resolve(@kingdom.control.dc)] for this activity."
+          }
+        ]
+      },
+      {
+        "itemType": "campaignFeature",
+        "key": "ItemAlteration",
+        "mode": "add",
+        "predicate": [
+          {
+            "or": [
+              "item:slug:celebrate-holiday",
+              "item:slug:rest-and-relax"
+            ]
+          }
+        ],
+        "property": "description",
+        "value": [
+          {
+            "text": "You can use @Check[magic|dc:resolve(@kingdom.control.dc)] for this activity (or @Check[magic|dc:resolve(@kingdom.control.dc+4)] if attempted the previous turn)."
+          }
+        ]
+      }
+    ],
+    "traits": {
+      "value": [
+        "kingdom"
+      ],
+      "otherTags": []
+    },
+    "slug": "companion-octavia",
+    "_migration": {
+      "version": 0.959,
+      "previous": null
+    }
+  },
+  "type": "campaignFeature",
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "effects": [],
+  "flags": {},
+  "_id": "oC7vT3nKpW5mR9bX",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 0,
+  "_key": "!items!oC7vT3nKpW5mR9bX"
+}
